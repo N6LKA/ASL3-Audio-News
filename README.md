@@ -19,7 +19,7 @@ Includes 10-minute and 5-minute pre-announcements, QST announcements, automatic 
 ## How It Works
 
 - **ARRL News** connects to AllStar node `516229`
-- **ARN News** connects to Echolink node `6397` (`3006397` in AllStar format)
+- **ARN News** connects to AllStar node `516228`
 - The script waits for the news node to disconnect before cleaning up
 - Disconnect is detected by monitoring the `asl3-connection-log` connection log — only new log entries written after connecting are checked, preventing false matches on old entries
 - A 25-minute (1500-second) backup timer prevents the script from hanging indefinitely if the log entry is missed
@@ -149,7 +149,7 @@ All user settings are in **`ar-news.conf`**, located in the same directory as th
 | `LNKACTTIMER` | `1` | `1` = manage link activity timer during playback, `0` = leave it alone |
 | `LNKACTTYPE` | `monitor` | `monitor` = use asl3-link-activity-monitor; `native` = use ASL3 cop 46/45 |
 | `ARRLNEWSNODE` | `516229` | AllStar node for ARRL news |
-| `ARNNEWSNODE` | `3006397` | AllStar/Echolink node for ARN news |
+| `ARNNEWSNODE` | `516228` | AllStar node for ARN news |
 | `logfile` | `/var/log/asterisk/connectlog` | Connection log used for disconnect detection |
 | `NEWSLOGFILE` | `/etc/asterisk/scripts/ar-news/ar-news.log` | Playback activity log |
 | `LOCALNODE` | *(required)* | Your node number — set by the installer |
